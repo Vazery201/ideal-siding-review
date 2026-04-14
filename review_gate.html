@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideal Siding - Share Your Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            max-width: 480px;
+            width: 100%;
+            padding: 48px 32px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a3a5c;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #7a8a9a;
+            margin-bottom: 40px;
+        }
+
+        .greeting {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1a3a5c;
+            margin-bottom: 12px;
+        }
+
+        .question {
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 36px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 180px;
+            height: 120px;
+            border: 2px solid #e0e4e8;
+            border-radius: 12px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-positive {
+            border-color: #28a745;
+        }
+
+        .btn-positive:hover {
+            background: #f0faf3;
+            border-color: #1e7e34;
+        }
+
+        .btn-negative {
+            border-color: #6c757d;
+        }
+
+        .btn-negative:hover {
+            background: #f8f8f8;
+            border-color: #555;
+        }
+
+        .btn-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .btn-label {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Redirect / feedback states */
+        .redirect-message {
+            display: none;
+            padding: 20px 0;
+        }
+
+        .redirect-message h2 {
+            font-size: 20px;
+            color: #1a3a5c;
+            margin-bottom: 12px;
+        }
+
+        .redirect-message p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .redirect-link {
+            display: inline-block;
+            padding: 14px 32px;
+            background: #1a3a5c;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+
+        .redirect-link:hover {
+            background: #0f2a42;
+        }
+
+        .feedback-message {
+            display: none;
+            padding: 20px 0;
+        }
+
+        .feedback-message h2 {
+            font-size: 20px;
+            color: #1a3a5c;
+            margin-bottom: 12px;
+        }
+
+        .feedback-message p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feedback-link {
+            display: inline-block;
+            padding: 14px 32px;
+            background: #fff;
+            color: #1a3a5c;
+            border: 2px solid #1a3a5c;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+
+        .feedback-link:hover {
+            background: #1a3a5c;
+            color: #fff;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ccc;
+            border-top-color: #1a3a5c;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 420px) {
+            .container {
+                padding: 36px 24px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                height: 100px;
+                flex-direction: row;
+                gap: 12px;
+            }
+
+            .btn-icon {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">IDEAL SIDING</div>
+        <div class="tagline">York Region</div>
+
+        <!-- Initial question -->
+        <div id="question-view">
+            <h1 class="greeting" id="greeting">Hi there!</h1>
+            <p class="question">How was your experience with Ideal Siding?</p>
+            <div class="buttons">
+                <button class="btn btn-positive" onclick="handlePositive()">
+                    <span class="btn-icon">&#128077;</span>
+                    <span class="btn-label">Great!</span>
+                </button>
+                <button class="btn btn-negative" onclick="handleNegative()">
+                    <span class="btn-icon">&#128172;</span>
+                    <span class="btn-label">Could be better</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Positive path: redirect to Google Reviews -->
+        <div class="redirect-message" id="positive-view">
+            <h2>Awesome, thank you!</h2>
+            <p><span class="spinner"></span> Taking you to Google Reviews...</p>
+            <p style="margin-top: 12px;">
+                <a id="review-link" class="redirect-link" href="[GOOGLE_REVIEW_LINK]">
+                    Leave a Review
+                </a>
+            </p>
+        </div>
+
+        <!-- Negative path: private feedback -->
+        <div class="feedback-message" id="negative-view">
+            <h2>Thank you for your honesty.</h2>
+            <p>We're sorry to hear things weren't perfect. Your feedback is really important to us, and we'd like the chance to make it right.</p>
+            <p>
+                <a id="feedback-link" class="feedback-link" href="">
+                    Share Your Feedback
+                </a>
+            </p>
+            <p style="font-size: 13px; color: #888; margin-top: 16px;">
+                Your response goes directly to Elie and will not be posted publicly.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        var GOOGLE_REVIEW_LINK = "[GOOGLE_REVIEW_LINK]";
+
+        // Parse URL parameters
+        var params = new URLSearchParams(window.location.search);
+        var name = params.get("name") || "";
+        var city = params.get("city") || "";
+
+        // Personalize greeting
+        if (name) {
+            document.getElementById("greeting").textContent = "Hi " + name + "!";
+        }
+
+        // Build mailto link with personalization
+        var mailSubject = "Feedback about my project";
+        if (name) {
+            mailSubject = "Feedback from " + name;
+        }
+        var mailBody = "Hi Elie,\n\nI wanted to share some feedback about my experience:\n\n";
+        var mailtoLink = "mailto:elie@idealsiding.com"
+            + "?subject=" + encodeURIComponent(mailSubject)
+            + "&body=" + encodeURIComponent(mailBody);
+        document.getElementById("feedback-link").href = mailtoLink;
+
+        // Set Google review link
+        document.getElementById("review-link").href = GOOGLE_REVIEW_LINK;
+
+        function handlePositive() {
+            document.getElementById("question-view").style.display = "none";
+            document.getElementById("positive-view").style.display = "block";
+            // Redirect after a brief moment
+            setTimeout(function() {
+                window.location.href = GOOGLE_REVIEW_LINK;
+            }, 2000);
+        }
+
+        function handleNegative() {
+            document.getElementById("question-view").style.display = "none";
+            document.getElementById("negative-view").style.display = "block";
+        }
+    </script>
+</body>
+</html>
